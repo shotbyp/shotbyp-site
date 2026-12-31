@@ -170,8 +170,6 @@ const SLIDES = [
   { type: "photo", src: "media/slide-a.jpg", pos: "50% 30%" },
   /* The reel is stored in three pieces (reel-1.bin to reel-3.bin) and joined when the page loads. */
   { type: "video", sound: true, parts: ["media/reel-1.bin", "media/reel-2.bin", "media/reel-3.bin"], poster: "media/reel.jpg", title: "Reel" },
-  { type: "photo", src: "media/slide-b.jpg", pos: "50% 35%" },
-  { type: "photo", src: "media/slide-c.jpg", pos: "50% 30%" },
   { type: "photo", src: "media/slide-d.jpg", pos: "50% 45%" }
 ];
 
@@ -186,11 +184,11 @@ const shots = (dir, count) => Array.from({ length: count }, (_, i) => ({ type: "
 const cover = (dir, pos) => ({ type: "photo", src: "media/" + dir + "/cover.jpg", pos: pos });
 
 const PROJECTS = [
-  { title: "Portraits", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("portraits", "50% 22%"), media: shots("portraits", 8) },
+  { title: "Portraits", meta: "[CLIENT] · [YEAR]", story: STORY, cover: { type: "photo", src: "media/portraits/01.jpg", pos: "50% 25%" }, media: shots("portraits", 8) },
   { title: "Beauty and wellness", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("beauty", "50% 40%"), media: shots("beauty", 6) },
   { title: "Commercial", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("commercial", "50% 55%"), media: shots("commercial", 6) },
   { title: "Events and nightlife", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("events", "50% 40%"), media: shots("events", 6) },
-  { title: "Couples and maternity", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("couples", "50% 60%"), media: shots("couples", 6) },
+  { title: "Couples and maternity", meta: "[CLIENT] · [YEAR]", story: STORY, cover: { type: "photo", src: "media/couples/04.jpg", pos: "50% 55%" }, media: shots("couples", 6) },
   { title: "Sunday service", meta: "[CHURCH] · [YEAR]", story: STORY, cover: cover("project-05", "50% 40%"), media: shots("project-05", 6) }
 ];
 /* ============================ end of edit area ============================ */
