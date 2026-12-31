@@ -29,6 +29,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .show{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
+.track:has(.slide:only-child){justify-content:center}
+.show:has(.slide:only-child) .arrow,.show:has(.slide:only-child) .count{display:none}
 .slide{position:relative;flex:0 0 33.3334%;height:100%;scroll-snap-align:start;overflow:hidden;background:#141414}
 .slide:nth-child(even){background:#232323}
 .media{position:absolute;inset:0}
@@ -167,10 +169,12 @@ footer .links{display:flex;flex-direction:column;gap:14px}
    Until a file exists at that path, the page shows a labelled grey block.
    ===================================================================== */
 const SLIDES = [
-  { type: "photo", src: "media/slide-a.jpg", pos: "50% 30%" },
+  { type: "photo", src: "media/portraits/07.jpg", pos: "50% 40%" },
   /* The reel is stored in three pieces (reel-1.bin to reel-3.bin) and joined when the page loads. */
   { type: "video", sound: true, parts: ["media/reel-1.bin", "media/reel-2.bin", "media/reel-3.bin"], poster: "media/reel.jpg", title: "Reel" },
-  { type: "photo", src: "media/slide-d.jpg", pos: "50% 45%" }
+  { type: "photo", src: "media/portraits/10.jpg", pos: "50% 30%" },
+  { type: "photo", src: "media/portraits/09.jpg", pos: "50% 40%" },
+  { type: "photo", src: "media/portraits/03.jpg", pos: "50% 30%" }
 ];
 
 /* The films row. Each is a short muted cut that plays while it is on screen. */
@@ -184,11 +188,7 @@ const shots = (dir, count) => Array.from({ length: count }, (_, i) => ({ type: "
 const cover = (dir, pos) => ({ type: "photo", src: "media/" + dir + "/cover.jpg", pos: pos });
 
 const PROJECTS = [
-  { title: "Portraits", meta: "[CLIENT] · [YEAR]", story: STORY, cover: { type: "photo", src: "media/portraits/01.jpg", pos: "50% 25%" }, media: shots("portraits", 8) },
-  { title: "Beauty and wellness", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("beauty", "50% 40%"), media: shots("beauty", 6) },
-  { title: "Commercial", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("commercial", "50% 55%"), media: shots("commercial", 6) },
-  { title: "Events and nightlife", meta: "[CLIENT] · [YEAR]", story: STORY, cover: cover("events", "50% 40%"), media: shots("events", 6) },
-  { title: "Couples and maternity", meta: "[CLIENT] · [YEAR]", story: STORY, cover: { type: "photo", src: "media/couples/04.jpg", pos: "50% 55%" }, media: shots("couples", 6) },
+  { title: "Portraits", meta: "[CLIENT] · [YEAR]", story: STORY, cover: { type: "photo", src: "media/portraits/03.jpg", pos: "50% 28%" }, media: ["03", "07", "09", "10"].map((n) => ({ type: "photo", src: "media/portraits/" + n + ".jpg" })) },
   { title: "Sunday service", meta: "[CHURCH] · [YEAR]", story: STORY, cover: cover("project-05", "50% 40%"), media: shots("project-05", 6) }
 ];
 /* ============================ end of edit area ============================ */
@@ -322,7 +322,7 @@ sync();
 
 /* ---------- featured projects ---------- */
 const plist = document.getElementById("plist");
-document.getElementById("pcount").textContent = two(PROJECTS.length) + " projects";
+document.getElementById("pcount").textContent = two(PROJECTS.length) + (PROJECTS.length === 1 ? " project" : " projects");
 PROJECTS.forEach((p, n) => {
   const b = el("button", "project");
   b.type = "button";
